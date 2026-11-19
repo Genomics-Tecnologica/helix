@@ -24,11 +24,11 @@ docs/
 .github/workflows/
 ```
 
-Não há instalação na raiz. Execute cada ferramenta dentro da aplicação correspondente. Registre `pubspec.lock` e `package-lock.json`; não registre caches, caminhos pessoais, builds ou segredos.
+Flutter e React continuam independentes: execute suas ferramentas dentro da aplicação correspondente. O `package.json` privado da raiz instala somente a CLI Supabase e expõe comandos de banco, sem workspaces ou pacotes compartilhados. Registre os lockfiles de cada diretório; não registre caches, caminhos pessoais, builds ou segredos.
 
 Organize novas funcionalidades em `features/<nome>`, com apenas os arquivos necessários. `app` compõe funcionalidades e configura a aplicação; `shared` não importa funcionalidades e só recebe código com uso comum comprovado. Evite importações circulares e acesso a detalhes internos de outra funcionalidade. Não há obrigação de criar subpastas de domínio, apresentação ou infraestrutura.
 
-As regras críticas de negócio pertencerão ao backend, ainda pendente. Flutter e React compartilharão contratos, não implementações em Dart/TypeScript. Não criar pacotes comuns antes de existir necessidade.
+As regras críticas de negócio pertencem ao backend Supabase/PostgreSQL, cuja fundação começa na H02.1 em `supabase/`. Flutter e React compartilharão contratos, não implementações em Dart/TypeScript. Não criar pacotes comuns antes de existir necessidade. Consulte [o guia do backend](backend-local.md) para configuração, permissões e testes locais.
 
 ## Versões e ferramentas
 
@@ -132,6 +132,7 @@ Mantenha commits pequenos, coerentes e relacionados a uma única mudança lógic
 | --- | --- |
 | `mobile` | Aplicação Flutter em `apps/mobile` |
 | `web` | Aplicação React em `apps/web` |
+| `backend` | Configuração, migrações e testes em `supabase` |
 | `repo` | Fundação ou configuração que afeta o repositório como um todo |
 | `git` | Políticas e fluxo de Git, commits e Pull Requests |
 | `ci` | Configuração transversal de GitHub Actions |
@@ -174,6 +175,8 @@ Esta entrega registra a política e mantém a conferência manual; não instala 
 ### Workflows de qualidade
 
 Os workflows mobile e web são independentes, acionados por Pull Requests, pushes na `main` e execução manual. Filtros de caminhos limitam a execução à aplicação afetada. Flutter é fixado em 3.47.7, incluindo seu Dart; Node é lido de `.node-version`. Cada workflow resolve dependências pelo lockfile e executa os controles de qualidade acima. A web também gera o build de produção.
+
+O workflow `database.yml` usa o Node de `.node-version` e `npm ci` na raiz para a CLI Supabase fixada. Inicia Supabase no Docker do runner, reinicializa o banco pelas migrações, executa lint e testes pgTAP e encerra o ambiente. Não configura deploy nem migrações para projetos remotos. A H02.1 não altera as aplicações.
 
 Não há deploy, publicação, CI de backend ou build de loja. A configuração não equivale a uma execução aprovada no GitHub: consulte os runs do PR e confira o SHA verificado antes de integrar.
 

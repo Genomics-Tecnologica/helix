@@ -35,15 +35,26 @@
 - Preferir squash merge com mensagem final convencional após aprovação/autorização. Preservar a exceção da H01: integração por merge commit para manter `5edb876` como ancestral da `main`.
 - Manter recomendações e ferramentas oficiais já adotadas, sem regras de lint ou dependências adicionais sem benefício comprovado. A validação automática de mensagens/títulos foi considerada, mas não implementada; preferir integração leve ao GitHub Actions quando justificada.
 
+### H02.1 — Fundação do backend e isolamento multiempresa
+
+- Supabase e PostgreSQL aprovados para o backend; Supabase Auth é a fonte de identidade. Não duplicar usuários em tabela própria, introduzir ORM, servidor próprio ou `apps/api` nesta etapa.
+- Desenvolvimento local com Supabase CLI 3.2.0 fixada, PostgreSQL 17 e Docker. O manifesto privado da raiz contém apenas ferramentas/comandos de desenvolvimento, sem workspace npm, aplicação ou pacote compartilhado. Não exige projeto remoto contratado, login ou vínculo com Supabase hospedado.
+- `public.businesses`: UUID, nome obrigatório não vazio e data de criação. `public.memberships`: PK composta `(business_id, user_id)`, FKs para empresa e `auth.users`, papel obrigatório `owner`/`member` e data de criação. Exclusões administrativas de empresa/identidade removem seus vínculos. Índice pelo usuário para leitura e integridade referencial.
+- Clientes autenticados podem somente ler as próprias memberships e empresas vinculadas, por RLS. Nenhum grant de escrita para `anon`, `authenticated` ou `service_role`. Papéis `owner` e `member` representam o vínculo, sem antecipar capacidades de gerenciamento pelo cliente.
+- Administração inicial via conexão local `postgres`; `helix_admin.create_business` cria empresa e responsável atomicamente. Função SECURITY INVOKER, search_path vazio, schema não exposto pela API e execução revogada dos papéis de API. Vínculos adicionais são inseridos por administração local. Sem cadastro público, convites ou funções SECURITY DEFINER.
+- A autorização usa `auth.uid()` e vínculos persistidos; ignora `user_metadata` ou empresa enviada pelo cliente. API expõe somente `public`; exposição automática de novas tabelas desativada na configuração local. Cadastro público e login anônimo desativados.
+- Testes pgTAP com roles `authenticated`/`anon`, claims distintos e transações descartáveis. Workflow próprio executa migrações, lint e isolamento no Docker do runner, sem deploy ou banco remoto.
+- A H01 foi integrada em `11e3aec` pelo PR #1, com CIs pós-merge aprovadas. A H02.1 parte dessa `origin/main`, preservando os dois históricos e `5edb876`.
+
 ## Pendências
 
-- Backend, banco de dados e autenticação. Supabase é uma possibilidade, ainda não aprovada.
+- Configuração de produção do Supabase, segredos, recuperação/backups e ciclo de vida de acessos; não implementados na H02.1.
 - Necessidade futura de bibliotecas de componentes e gerenciamento de estado; nenhuma será introduzida na H01.
 - Estrutura e ferramentas do design system.
 - Hospedagem, pagamentos e notificações.
 - Escopo da primeira versão e regras de negócio.
 - Primeiros casos de uso de IA.
-- Verificação efetiva da CI no PR da H01, aprovação de sua integração e sincronização posterior dos ambientes disponíveis.
+- Disponibilizar Docker/WSL neste Windows para repetir a validação do banco no checkout local; sincronização do Codex na nuvem ainda não verificada nesta sessão.
 - Estratégia de distribuição e identificadores definitivos dos aplicativos por marca, assinatura e publicação Android/iOS. Os identificadores `com.example` gerados são provisórios.
 
 A visão e o contexto do produto estão em [produto.md](produto.md). As escolhas confirmadas não indicam que as aplicações ou ferramentas já foram implementadas.
