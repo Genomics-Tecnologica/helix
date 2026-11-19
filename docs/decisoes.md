@@ -46,6 +46,22 @@
 - Testes pgTAP com roles `authenticated`/`anon`, claims distintos e transações descartáveis. Workflow próprio executa migrações, lint e isolamento no Docker do runner, sem deploy ou banco remoto.
 - A H01 foi integrada em `11e3aec` pelo PR #1, com CIs pós-merge aprovadas. A H02.1 parte dessa `origin/main`, preservando os dois históricos e `5edb876`.
 
+
+### P01 — Direção de produto e princípios de experiência (19/11/2026)
+
+- Helix é um produto único e white-label, com funcionalidades e evolução compartilhadas. As marcas variam em identidade visual, nome e presença nas lojas; customizações funcionais exclusivas não fazem parte da oferta.
+- O mercado inicial é o de barbearias de todos os portes, sem implicar aprovação automática de todos os recursos de redes no MVP.
+- Um proprietário poderá administrar diferentes marcas com um único acesso, preservando a segregação operacional e de dados entre empresas. O modelo detalhado de unidades e vínculos será especificado posteriormente.
+- O app próprio da marca é o canal principal de experiência do consumidor. O link público, divulgado opcionalmente pela barbearia/profissional, permite agendamento sem conta e poderá apresentar chamadas para instalar o aplicativo. A reserva não dependerá da instalação.
+- Há contextos de uso distintos para consumidor, profissional e proprietário/gestão, com padrões de experiência consistentes.
+- A base de experiência está aprovada com seis princípios: (1) clareza imediata; (2) menor esforço possível; (3) complexidade progressiva; (4) resposta rápida e previsível; (5) consistência entre experiências; (6) confiança e controle.
+- A referência de fluidez inclui Uber e Nubank, como inspiração conceitual e sem cópia de interfaces.
+- A Home do consumidor terá agendamento como ação principal; seções complementares são padronizadas, automáticas e aparecem conforme conteúdo disponível. Conteúdo comercial poderá ser integrado em seções próprias, com hierarquia controlada pelo Helix, sem editor livre.
+- A linguagem visual terá bases neutras Light/Dark e cores principais/de apoio originadas da marca, preservando contraste, semântica e acessibilidade. O estudo HTML inicial é conceitual e não está aprovado como interface de produção.
+- Para o aplicativo, estão aprovadas opções de autenticação por e-mail e senha, Google e Apple. Campos adicionais obrigatórios de perfil não foram definidos; coleta progressiva e baixa fricção orientam a futura especificação.
+
+**Limites:** decisões acima são diretrizes de produto e experiência; não autorizam implementação da Home, publicação de apps, módulo de comércio/publicidade, fluxos detalhados, novas dependências, configuração remota ou definição implícita do MVP. A priorização do mapa de capacidades e a estratégia de distribuição nas lojas permanecem pendentes. Detalhes e contexto estão em [produto.md](produto.md).
+
 ## Pendências
 
 - Configuração de produção do Supabase, segredos, recuperação/backups e ciclo de vida de acessos; não implementados na H02.1.
