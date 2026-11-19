@@ -1,0 +1,49 @@
+# Decisões
+
+## Confirmadas
+
+- Flutter para o app.
+- React com TypeScript e Vite como base inicial do painel web.
+- npm para gerenciar dependências web.
+- ESLint para análise do código web.
+- Um repositório com apps/mobile, apps/web e docs.
+
+### H01 — Fundação do monorepo (18/11/2026)
+
+- Uma aplicação Flutter convencional com projetos Android/iOS e uma aplicação React para comportar futuramente painel e agendamento público. Sem novos pacotes, submodules ou ferramentas de orquestração de monorepo.
+- Organização por funcionalidades em ambas: `app`, `features` e `shared`. Criar arquivos conforme a necessidade, sem camadas vazias ou abstrações antecipadas.
+- Native First / Theme First: Material 3 e temas nativos Light/Dark no Flutter; HTML semântico e CSS na web. Cores iniciais são técnicas e provisórias, não uma identidade de marca aprovada.
+- Nenhuma biblioteca adicional de estado, navegação ou componentes nesta etapa. Criar código compartilhado somente diante de reutilização comprovada.
+- Flutter 3.47.7 com Dart 3.13.5 como referência e versão exata do Flutter na CI. Node 24.22.0 em `.node-version`, npm 11.19.1 como gerenciador de referência e lockfiles registrados por aplicação.
+- Testes de widgets com `flutter_test`, análise com `flutter_lints` e formatação Dart. Na web: TypeScript em modo estrito, Vitest, Testing Library e jsdom para renderização, ESLint para lint e Prettier para formatação. TypeScript 6.0.3, compatível com o parser ESLint adotado; o TypeScript 7 do template não foi mantido.
+- GitHub Actions independentes por aplicação, para Pull Requests e pushes na `main`, sem publicação. A execução remota depende da configuração futura de um repositório GitHub.
+- Genomics permanece independente e não é uma dependência da H01. Não integrar o Button V1 experimental.
+- Regras críticas serão centralizadas no futuro backend, com isolamento multiempresa e prevenção de conflitos de reserva. A tecnologia desse backend ainda não foi aprovada.
+- Branches específicas para trabalho; sem merge ou publicação automática. A tarefa H01 autoriza commits locais após revisão, mas não push ou Pull Request.
+
+### H01.1 — Integração GitHub e política H-GIT-01
+
+- O repositório oficial é `Genomics-Tecnologica/helix`, em `https://github.com/Genomics-Tecnologica/helix`; `origin` aponta para sua URL Git HTTPS. GitHub é a fonte única de verdade para os ambientes locais e na nuvem.
+- A política H-GIT-01, detalhada em `AGENTS.md` e `docs/desenvolvimento.md`, substitui as restrições históricas da H01 sobre push/PR: entregas verificadas devem ser publicadas em branch e submetidas a PR para `main`. Merge continua condicionado à aprovação dos testes, da CI e da entrega, com autorização de integração.
+- A H01.1 preserva o commit `5edb876` e a `main` local em `58a2c6c`. Os históricos local e remoto foram iniciados independentemente; após diagnóstico, foi autorizada sua conciliação com um commit de merge apenas na branch H01, mantendo o README completo da H01 e ambos os históricos. Sem force push ou reescrita.
+- Após a integração autorizada, sincronizar todos os ambientes disponíveis e excluir branches concluídas/remover worktrees obsoletos apenas após confirmar integração e ausência de trabalho pendente. Ambientes inacessíveis e entregas incompletas devem permanecer explicitamente registrados.
+
+### H-GIT-02 — Conventional Commits e versões
+
+- Complementa a H-GIT-01 e orienta todas as implementações futuras, mantendo o GitHub como fonte única de verdade. Novos commits e títulos de PR seguem Conventional Commits 1.0.0, com escopo obrigatório no Helix e descrições em português brasileiro. Escopos, tipos e exemplos estão em `docs/desenvolvimento.md`.
+- Commits pequenos e coerentes, versões publicadas em SemVer e identificação explícita de mudanças incompatíveis com `!` ou `BREAKING CHANGE:`. Mensagens históricas não serão reescritas para adequação.
+- Preferir squash merge com mensagem final convencional após aprovação/autorização. Preservar a exceção da H01: integração por merge commit para manter `5edb876` como ancestral da `main`.
+- Manter recomendações e ferramentas oficiais já adotadas, sem regras de lint ou dependências adicionais sem benefício comprovado. A validação automática de mensagens/títulos foi considerada, mas não implementada; preferir integração leve ao GitHub Actions quando justificada.
+
+## Pendências
+
+- Backend, banco de dados e autenticação. Supabase é uma possibilidade, ainda não aprovada.
+- Necessidade futura de bibliotecas de componentes e gerenciamento de estado; nenhuma será introduzida na H01.
+- Estrutura e ferramentas do design system.
+- Hospedagem, pagamentos e notificações.
+- Escopo da primeira versão e regras de negócio.
+- Primeiros casos de uso de IA.
+- Verificação efetiva da CI no PR da H01, aprovação de sua integração e sincronização posterior dos ambientes disponíveis.
+- Estratégia de distribuição e identificadores definitivos dos aplicativos por marca, assinatura e publicação Android/iOS. Os identificadores `com.example` gerados são provisórios.
+
+A visão e o contexto do produto estão em [produto.md](produto.md). As escolhas confirmadas não indicam que as aplicações ou ferramentas já foram implementadas.
