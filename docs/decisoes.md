@@ -96,3 +96,11 @@ A visão e o contexto do produto estão em [produto.md](produto.md). As escolhas
 - Decisão aprovada: preservar integralmente primary/secondary em Light e Dark. Revogada a substituição automática por cores neutras por contraste insuficiente.
 - Conteúdo sobre ação continua branco/preto por contraste. Bordas neutras delimitam botões; controles sobre superfícies neutras usam foco/conteúdo neutros quando necessário. A composição do controle não altera a configuração ou os papéis de marca.
 - Acessibilidade depende do contexto de uso; não se garante contraste de qualquer cor como texto ou contorno. Sem editor, validação completa ou geração/ajuste de paletas; contrato mínimo e dependências preservados.
+
+### H03.2 / H04.1 — Fundação operacional aprovada
+
+- Suporte estrutural multiunidade, piloto inicial com uma unidade. Bootstrap administrativo cria unidade inicial; catálogo pertence à empresa e preço/duração pertencem à unidade (centavos inteiros BRL/minutos positivos).
+- Profissionais são registros operacionais sem Auth obrigatório, podem atuar em múltiplas unidades da mesma empresa e oferecer serviços por unidade. Associação entre marcas/identidade autenticada fica futura.
+- Seis tabelas operacionais, FKs compostas por empresa, leitura por membership e INSERT/UPDATE apenas por owner. Sem DELETE API ou cascatas operacionais. Desativação preserva dados; disponibilidade será especificada na H04.2.
+- Ajuste técnico mínimo: trigger invoker somente para imutabilidade de business_id; demais invariantes por constraints. Contrato de create_business preservado, incluindo unidade na transação; INSERT administrativo direto não aciona bootstrap. Detalhes em [backend-local.md](backend-local.md).
+- Sem telas, agendamento, horários, convites, novas dependências, serviços ou infraestrutura.
