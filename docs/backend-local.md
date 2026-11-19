@@ -131,3 +131,7 @@ Um trigger mínimo SECURITY INVOKER em cada tabela impede alteração de busines
 Neste ambiente Linux, Docker e PostgreSQL 17.12 estão disponíveis. A stack completa falhou no health check do Auth. Para validar SQL localmente, foi usado `supabase start -x gotrue,postgrest,kong`, sem modificar config ou introduzir infraestrutura. Isso não valida HTTP/JWT nem o serviço Auth.
 
 Com o PostgreSQL descartável saudável: `npm run db:reset` reaplicou integralmente as duas migrações; `npm run db:lint` verificou public/helix_admin sem erros; `npm run db:test` aprovou **376 asserções em três arquivos** (86 anteriores e 290 novas). As únicas mudanças na suíte original são a limpeza administrativa explícita das unidades antes de excluir a empresa; nenhuma asserção foi removida. As fixtures e os ataques são revertidos por transação. A primeira CI identificou sintaxe inválida em uma CTE do teste novo, corrigida antes desse resultado local. O resultado da CI do SHA final deve ser consultado no PR.
+
+## H04.2 — Cliente administrativo
+
+O acesso React e o provisionamento de teste são descritos em [acesso-administrativo.md](acesso-administrativo.md). Esta etapa habilita somente a captura local de e-mails e um redirect explícito de recuperação; mantém signup desativado e todas as migrações, grants e políticas existentes. Nenhuma configuração de produção foi alterada.

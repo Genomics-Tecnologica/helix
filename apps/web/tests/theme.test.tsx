@@ -6,7 +6,7 @@ import { actionColors, contrast } from '../src/app/theme/brand'
 afterEach(cleanup)
 
 test('começa no sistema e permite seleção explícita e retorno', () => {
-  const { container } = render(<App />)
+  const { container } = render(<App demo />)
   const root = container.firstElementChild!
   expect(root.getAttribute('data-appearance')).toBe('system')
   for (const value of ['dark', 'light', 'system']) {
@@ -19,6 +19,7 @@ test('começa no sistema e permite seleção explícita e retorno', () => {
 test('aplica marca e secundária independentes', () => {
   const { container } = render(
     <App
+      demo
       brand={{
         id: 'test',
         displayName: 'Outra marca',
@@ -43,6 +44,7 @@ test('preserva cores exatas em ambos os modos, inclusive de baixo contraste', ()
   ]) {
     const { container, unmount } = render(
       <App
+        demo
         brand={{
           id: 'test',
           displayName: 'Teste',
@@ -67,7 +69,7 @@ test('preserva cores exatas em ambos os modos, inclusive de baixo contraste', ()
 })
 
 test('secundária ausente preserva principal nos dois modos', () => {
-  const { container } = render(<App />)
+  const { container } = render(<App demo />)
   const root = container.firstElementChild as HTMLElement
   for (const mode of ['light', 'dark']) {
     expect(root.style.getPropertyValue(`--primary-${mode}`)).toBe('#3455db')

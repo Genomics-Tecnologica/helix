@@ -5,7 +5,7 @@ import { App } from '../src/app/App'
 afterEach(cleanup)
 
 test('renderiza a tela inicial dentro da região principal', () => {
-  render(<App />)
+  render(<App demo />)
 
   const heading = screen.getByRole('heading', {
     level: 1,
