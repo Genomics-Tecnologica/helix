@@ -27,13 +27,17 @@
 - Faça merge somente após aprovação dos testes, da CI e da entrega, com autorização de integração. Não integre trabalho incompleto para encerrar uma branch; registre claramente entregas bloqueadas ou incompletas.
 - Após integração autorizada, sincronize os ambientes locais e na nuvem disponíveis com `origin/main`. Confirme a integração e a ausência de alterações pendentes antes de excluir branches concluídas do remoto e dos ambientes ou remover worktrees obsoletos com segurança.
 - Não deixe entregas concluídas sem integração: mantenha explícito o PR e qualquer aprovação pendente. Nunca faça force push, descarte alterações ou reescreva histórico sem autorização explícita.
-- Na H01.1, preserve o commit `5edb876` e a `main` local. A conciliação dos históricos independentes foi autorizada somente na branch `chore/helix-monorepo-foundation`, mantendo o README completo da H01; merge na `main` continua pendente de aprovação.
+- A H01 foi integrada pelo PR #1 em `11e3aec`, preservando `5edb876` e ambos os históricos. A conciliação foi uma exceção de bootstrap; novas entregas devem partir da `origin/main` oficial integrada.
 
 ## H-GIT-02 — Conventional Commits e versões
 
 - Complementa a H-GIT-01; o GitHub continua sendo a fonte única de verdade. Todos os novos commits e títulos de PR devem seguir [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), com escopo obrigatório no Helix: `<tipo>(<escopo>): <descrição>`.
 - Use tipos convencionais em minúsculas, como `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build` e `chore`. Escreva descrições e corpos em português brasileiro, de forma clara e objetiva; preserve identificadores técnicos da convenção.
-- Mantenha commits pequenos e coerentes, com uma mudança lógica. Reutilize escopos consistentes: `mobile`, `web`, `repo`, `git` ou `ci`; adote escopos de módulos somente quando existirem. Consulte exemplos em `docs/desenvolvimento.md`.
+- Mantenha commits pequenos e coerentes, com uma mudança lógica. Reutilize escopos consistentes: `mobile`, `web`, `backend`, `repo`, `git` ou `ci`; adote escopos de módulos somente quando existirem. Consulte exemplos em `docs/desenvolvimento.md`.
 - Prefira squash merge após as aprovações da H-GIT-01 e confira a mensagem do commit final. Exceção da H01: use merge commit, sem squash/rebase, para preservar `5edb876` como ancestral da `main`; a mensagem desse novo commit também deve seguir a convenção.
 - Use SemVer nas versões publicadas. Marque mudanças incompatíveis com `<tipo>(<escopo>)!: <descrição>` ou rodapé `BREAKING CHANGE: <descrição>`, explicando o impacto e a migração. Preserve commits históricos; não reescreva mensagens antigas apenas para adequá-las.
 - Siga as recomendações oficiais de Dart/Flutter, React, TypeScript e das ferramentas adotadas. Não acrescente regras de lint ou ferramentas sem benefício comprovado. Ao avaliar automação de mensagens/títulos, prefira GitHub Actions leve, sem bloquear commits históricos; automação ainda não foi implementada.
+
+## Backend
+
+- No backend Supabase, mantenha migrações e testes em `supabase/`; revise grants e RLS de todas as tabelas expostas. Execute `npm.cmd run db:reset`, `npm.cmd run db:lint` e `npm.cmd run db:test` em banco local descartável. Não use credenciais administrativas em clientes nem execute comandos remotos sem autorização.

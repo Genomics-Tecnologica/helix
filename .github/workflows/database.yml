@@ -1,0 +1,44 @@
+name: Banco
+
+on:
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.node-version'
+      - '.github/workflows/database.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.node-version'
+      - '.github/workflows/database.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.node-version'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - name: Iniciar Supabase local no Docker do runner
+        run: npm run db:start > /dev/null
+      - name: Reaplicar migrações em banco local limpo
+        run: npm run db:reset
+      - run: npm run db:lint
+      - run: npm run db:test
+      - name: Encerrar ambiente local
+        if: always()
+        run: npm run db:stop
