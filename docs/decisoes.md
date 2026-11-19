@@ -104,3 +104,10 @@ A visão e o contexto do produto estão em [produto.md](produto.md). As escolhas
 - Seis tabelas operacionais, FKs compostas por empresa, leitura por membership e INSERT/UPDATE apenas por owner. Sem DELETE API ou cascatas operacionais. Desativação preserva dados; disponibilidade será especificada na H04.2.
 - Ajuste técnico mínimo: trigger invoker somente para imutabilidade de business_id; demais invariantes por constraints. Contrato de create_business preservado, incluindo unidade na transação; INSERT administrativo direto não aciona bootstrap. Detalhes em [backend-local.md](backend-local.md).
 - Sem telas, agendamento, horários, convites, novas dependências, serviços ou infraestrutura.
+
+### H04.2 — Acesso administrativo mínimo
+
+- A H04.2 desta entrega é acesso administrativo; a referência anterior à H04.2 como disponibilidade foi superada pelo sequenciamento aprovado. Jornadas/horários permanecem futuros e não foram implementados.
+- React com cliente oficial Supabase único: e-mail/senha, sessão e renovação do SDK, recuperação nativa, logout local e contexto empresarial em memória. Apenas memberships owner persistidas permitem o painel; sem alterações nas permissões de leitura RLS existentes.
+- Uma empresa selecionada automaticamente; várias exigem escolha. Dados do contexto anterior são removidos na troca ou invalidação de sessão. Sem gestão operacional até a H04.3.
+- Captura de e-mails somente local; redirect explícito 127.0.0.1:5173. Signup permanece desativado. Provisionamento por Auth Admin API e create_business, conforme [acesso-administrativo.md](acesso-administrativo.md).

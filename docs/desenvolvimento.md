@@ -227,3 +227,7 @@ Próximo passo recomendado: definir as regras mínimas do agendamento e aprovar 
 ## H03.1 — Configuração visual
 
 Consulte [temas.md](temas.md) para contrato de marca, configuração local, aplicação Light/Dark, contraste e limitações. A configuração por marca desta entrega é exclusivamente local e substitui a ausência de configuração descrita historicamente na H01.
+
+## H04.2 — Acesso administrativo
+
+Configuração Vite/Supabase, provisionamento descartável de contas, recuperação de senha e limites de sessão estão em [acesso-administrativo.md](acesso-administrativo.md). A raiz web agora oferece acesso administrativo; `/theme-demo` preserva a demonstração técnica H03.1.
