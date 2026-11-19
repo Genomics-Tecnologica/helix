@@ -1,0 +1,26 @@
+# Dependências, caches e artefatos locais
+node_modules/
+.npm-cache/
+dist/
+coverage/
+.dart_tool/
+build/
+*.log
+*.tsbuildinfo
+
+# Configuração local e segredos
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.jks
+*.keystore
+key.properties
+local.properties
+
+# Editor e sistema operacional
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
