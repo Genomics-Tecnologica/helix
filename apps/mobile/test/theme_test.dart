@@ -5,7 +5,7 @@ import 'package:helix_mobile/app/theme/app_theme.dart';
 import 'package:helix_mobile/app/theme/brand.dart';
 
 void main() {
-  test('ações preservam contraste com e sem secundária', () {
+  test('preserva cores exatas nos dois modos com e sem secundária', () {
     for (final brightness in Brightness.values) {
       for (final color in [
         Colors.white,
@@ -16,9 +16,17 @@ void main() {
         final brand = Brand(id: 'test', displayName: 'Teste', primary: color);
         final scheme = AppTheme.build(brand, brightness).colorScheme;
         expect(scheme.secondary, scheme.primary);
+        expect(scheme.primary, color);
+        final theme = AppTheme.build(brand, brightness);
+        final border = theme.filledButtonTheme.style!.side!.resolve({})!;
         expect(
-          AppTheme.contrast(scheme.primary, scheme.surface),
+          AppTheme.contrast(border.color, scheme.surface),
           greaterThanOrEqualTo(3),
+        );
+        expect(theme.textSelectionTheme.cursorColor, scheme.onSurface);
+        expect(
+          theme.inputDecorationTheme.floatingLabelStyle!.color,
+          scheme.onSurface,
         );
         expect(
           AppTheme.contrast(scheme.primary, scheme.onPrimary),
@@ -32,6 +40,8 @@ void main() {
         secondary: Color(0xff006060),
       );
       final scheme = AppTheme.build(brand, brightness).colorScheme;
+      expect(scheme.primary, brand.primary);
+      expect(scheme.secondary, brand.secondary);
       expect(
         AppTheme.contrast(scheme.secondary, scheme.onSecondary),
         greaterThanOrEqualTo(4.5),

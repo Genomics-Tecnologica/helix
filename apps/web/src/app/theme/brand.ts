@@ -27,9 +27,7 @@ export function contrast(a: string, b: string): number {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
 }
 
-export function actionColors(color: string, surface: string, fallback: string) {
-  // 3:1 delimita controles; texto sobre ação exige 4.5:1.
-  const action = contrast(color, surface) >= 3 ? color : fallback
-  const onAction = contrast(action, '#ffffff') >= 4.5 ? '#ffffff' : '#000000'
-  return { action, onAction }
+export function actionColors(color: string) {
+  const onAction = contrast(color, '#ffffff') >= 4.5 ? '#ffffff' : '#000000'
+  return { action: color, onAction }
 }

@@ -79,5 +79,11 @@ A visão e o contexto do produto estão em [produto.md](produto.md). As escolhas
 
 - Identidade local tipada do Helix: identificador técnico, nome de exibição, principal e secundária opcional. Sem banco, administração ou distribuição white-label.
 - Material 3 com `fromSeed` e sobrescritas pontuais no Flutter; propriedades semânticas CSS e preferência nativa de aparência no React. Sistema por padrão, seleção técnica em memória na raiz.
-- Superfícies neutras e valores provisórios; ações preservam a cor configurada somente com contraste adequado. Secundária ausente reutiliza a principal. Alternativa neutra segura para ações inadequadas, conforme [temas.md](temas.md).
+- Superfícies neutras e valores provisórios; primary e secondary preservam exatamente as cores do cliente nos dois modos. Secundária ausente reutiliza a principal. Conforme ajuste aprovado, não há substituição automática por contraste; conteúdo branco/preto e composição neutra de controles atendem à legibilidade sem modificar a marca. Detalhes e limitações em [temas.md](temas.md).
 - Preservam-se clareza imediata, menor esforço, complexidade progressiva, resposta previsível, consistência e confiança/controle. Sem experiências de consumidor, profissional ou proprietário; Genomics independente.
+
+### H03.1 — Ajuste: cores pertencem ao cliente
+
+- Decisão aprovada: preservar integralmente primary/secondary em Light e Dark. Revogada a substituição automática por cores neutras por contraste insuficiente.
+- Conteúdo sobre ação continua branco/preto por contraste. Bordas neutras delimitam botões; controles sobre superfícies neutras usam foco/conteúdo neutros quando necessário. A composição do controle não altera a configuração ou os papéis de marca.
+- Acessibilidade depende do contexto de uso; não se garante contraste de qualquer cor como texto ou contorno. Sem editor, validação completa ou geração/ajuste de paletas; contrato mínimo e dependências preservados.

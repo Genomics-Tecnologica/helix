@@ -5,15 +5,12 @@ import { actionColors, demoBrand, type Brand } from './theme/brand'
 export function App({ brand = demoBrand }: { brand?: Brand }) {
   const [appearance, setAppearance] = useState('system')
   const variables: Record<string, string> = {}
-  for (const [mode, surface, fallback] of [
-    ['light', '#ffffff', '#202124'],
-    ['dark', '#18191b', '#f4f4f5'],
-  ]) {
+  for (const mode of ['light', 'dark']) {
     for (const [role, color] of Object.entries({
       primary: brand.primary,
       secondary: brand.secondary ?? brand.primary,
     })) {
-      const pair = actionColors(color, surface, fallback)
+      const pair = actionColors(color)
       variables[`--${role}-${mode}`] = pair.action
       variables[`--on-${role}-${mode}`] = pair.onAction
     }

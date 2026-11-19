@@ -80,7 +80,7 @@ input,
 select,
 button {
   font: inherit;
-  accent-color: var(--primary);
+  accent-color: var(--text);
 }
 input:not([type='checkbox']),
 select {
@@ -93,7 +93,7 @@ select {
 button {
   background: var(--primary);
   color: var(--on-primary);
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: 0.35rem;
   padding: 0.65rem 1rem;
   cursor: pointer;

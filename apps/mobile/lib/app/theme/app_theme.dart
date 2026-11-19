@@ -13,12 +13,10 @@ abstract final class AppTheme {
     final dark = brightness == Brightness.dark;
     final surface = Color(dark ? 0xff18191b : 0xffffffff);
     final text = Color(dark ? 0xfff4f4f5 : 0xff202124);
-    Color action(Color color) =>
-        color.a == 1 && contrast(color, surface) >= 3 ? color : text;
     Color onAction(Color color) =>
         contrast(color, Colors.white) >= 4.5 ? Colors.white : Colors.black;
-    final primary = action(brand.primary);
-    final secondary = action(brand.secondary ?? brand.primary);
+    final primary = brand.primary;
+    final secondary = brand.secondary ?? brand.primary;
     final scheme =
         ColorScheme.fromSeed(
           seedColor: brand.primary,
@@ -56,6 +54,24 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      // A borda delimita a ação mesmo quando a marca se confunde com a superfície.
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(
+          side: WidgetStatePropertyAll(BorderSide(color: scheme.outline)),
+        ),
+      ),
+      // Controles sobre fundo neutro não usam a marca como texto/foco.
+      inputDecorationTheme: InputDecorationThemeData(
+        floatingLabelStyle: TextStyle(color: text),
+        focusedBorder: UnderlineInputBorder(
+          borderSide: BorderSide(color: text, width: 2),
+        ),
+      ),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: text,
+        selectionColor: text.withValues(alpha: .25),
+        selectionHandleColor: text,
+      ),
       scaffoldBackgroundColor: Color(dark ? 0xff101113 : 0xfff4f4f5),
     );
   }
