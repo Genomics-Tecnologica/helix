@@ -1,34 +1,119 @@
 :root {
   font-family: system-ui, sans-serif;
   line-height: 1.5;
-  color-scheme: light dark;
-  color: CanvasText;
-  background: Canvas;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
 }
-
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
-  min-width: 20rem;
 }
-
+.theme {
+  --background: #f4f4f5;
+  --surface: #ffffff;
+  --text: #202124;
+  --muted: #53565c;
+  --border: #75777d;
+  --error: #b3261e;
+  --primary: var(--primary-light);
+  --on-primary: var(--on-primary-light);
+  --secondary: var(--secondary-light);
+  --on-secondary: var(--on-secondary-light);
+  color-scheme: light;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100dvh;
+}
+.theme[data-appearance='dark'] {
+  --background: #101113;
+  --surface: #18191b;
+  --text: #f4f4f5;
+  --muted: #bfc1c7;
+  --border: #92949a;
+  --error: #ffb4ab;
+  --primary: var(--primary-dark);
+  --on-primary: var(--on-primary-dark);
+  --secondary: var(--secondary-dark);
+  --on-secondary: var(--on-secondary-dark);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .theme[data-appearance='system'] {
+    --background: #101113;
+    --surface: #18191b;
+    --text: #f4f4f5;
+    --muted: #bfc1c7;
+    --border: #92949a;
+    --error: #ffb4ab;
+    --primary: var(--primary-dark);
+    --on-primary: var(--on-primary-dark);
+    --secondary: var(--secondary-dark);
+    --on-secondary: var(--on-secondary-dark);
+    color-scheme: dark;
+  }
+}
 main {
   max-width: 60rem;
   margin-inline: auto;
   padding: clamp(1.5rem, 5vw, 4rem);
 }
-
 .product-name {
   font-weight: 700;
 }
-
 h1 {
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   line-height: 1.2;
+}
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  margin-top: 2rem;
+  border-radius: 0.75rem;
+}
+.secondary-text {
+  color: var(--muted);
+}
+input,
+select,
+button {
+  font: inherit;
+  accent-color: var(--text);
+}
+input:not([type='checkbox']),
+select {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  max-width: 100%;
+}
+button {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+.secondary-action {
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+button:disabled {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  cursor: default;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
 }
