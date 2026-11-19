@@ -93,7 +93,7 @@ O Genomics Design System permanece independente e não é instalado na H01. Aval
 
 ## Git e CI
 
-Use nomes como `chore/<tarefa>`, `feat/<tarefa>`, `fix/<tarefa>` e `docs/<tarefa>`, com commits pequenos e descritivos. Não criar repositórios Git dentro das aplicações. A política permanente H-GIT-01 abaixo define o ciclo de trabalho.
+Use nomes como `chore/<tarefa>`, `feat/<tarefa>`, `fix/<tarefa>` e `docs/<tarefa>`, com commits pequenos e descritivos. Não criar repositórios Git dentro das aplicações. As políticas permanentes H-GIT-01 e H-GIT-02 abaixo orientam todas as implementações futuras.
 
 Na H01 original, a autorização se limitava a commits locais revisados em `chore/helix-monorepo-foundation`, sem remoto configurado. A H01.1 autoriza configurar `origin` para `https://github.com/Genomics-Tecnologica/helix.git`, publicar essa branch, abrir PR e verificar a CI, preservando `5edb876` e a `main` local. Não autoriza merge na `main` nem publicação de aplicações ou pacotes.
 
@@ -115,6 +115,63 @@ O GitHub [Genomics-Tecnologica/helix](https://github.com/Genomics-Tecnologica/he
 12. Não faça merge de trabalho incompleto apenas para encerrar uma branch.
 
 A H01.1 é a conciliação inicial explicitamente autorizada: a `main` remota começou em `631ea8d` (README inicial), enquanto a local começou em `58a2c6c` e recebeu `5edb876`. O fetch confirmou ausência de ancestral comum. A autorização permite um commit de merge de `origin/main` somente na branch H01, mantendo o README completo da entrega e preservando ambos os históricos. Isso não autoriza merge na `main`. Não iniciar outras entregas dependentes antes da integração oficial.
+
+### H-GIT-02 — Conventional Commits 1.0.0
+
+Esta política complementa a H-GIT-01 e mantém o GitHub como fonte única de verdade. Todos os novos commits e títulos de Pull Requests devem seguir [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). A especificação permite omitir o escopo, mas o Helix o exige:
+
+```text
+<tipo>(<escopo>): <descrição>
+```
+
+Use tipos em minúsculas: `feat` para funcionalidade, `fix` para correção, `docs` para documentação, `refactor` para reorganização sem mudança de comportamento, `test` para testes, `ci` para integração contínua, `build` para build/dependências, `perf` para desempenho, `style` para formatação e `chore` para manutenção. `revert` identifica reversões autorizadas. A descrição e o corpo devem estar em português brasileiro, claros e objetivos; os tipos e marcadores técnicos da convenção não são traduzidos.
+
+Mantenha commits pequenos, coerentes e relacionados a uma única mudança lógica. Se houver mudanças independentes, separe os commits. Não inclua arquivos alheios à entrega.
+
+| Escopo | Uso |
+| --- | --- |
+| `mobile` | Aplicação Flutter em `apps/mobile` |
+| `web` | Aplicação React em `apps/web` |
+| `repo` | Fundação ou configuração que afeta o repositório como um todo |
+| `git` | Políticas e fluxo de Git, commits e Pull Requests |
+| `ci` | Configuração transversal de GitHub Actions |
+
+Use o escopo da parte afetada: por exemplo, `ci(mobile)` para o workflow Flutter e `docs(git)` para estas políticas. Introduza escopos de módulos quando os módulos existirem, sem antecipar estrutura. Uma mudança transversal pode usar `repo`, preservando a coerência dos escopos existentes.
+
+Exemplos de mensagens e títulos:
+
+```text
+docs(git): registra a política H-GIT-02
+fix(web): corrige a exibição da tela inicial
+test(mobile): verifica a renderização no tema escuro
+ci(web): ajusta a verificação de tipos
+```
+
+Prefira squash merge após os testes, a CI, a aprovação da entrega e a autorização de integração exigidos pela H-GIT-01. O título do PR deve seguir a convenção; antes de confirmar o squash, confira também a mensagem efetiva do commit final, incluindo os marcadores de incompatibilidade quando necessários. A preferência não altera as configurações do GitHub nem autoriza merge automático.
+
+**Exceção da H01:** sua integração deve usar merge commit, sem squash ou rebase, para preservar o SHA `5edb876` como ancestral da `main`, conforme a decisão anterior. O novo commit de integração deve receber uma mensagem convencional, por exemplo `chore(repo): integra a fundação Flutter e React`. Commits históricos existentes, inclusive mensagens anteriores à H-GIT-02, serão preservados; não reescrever o histórico apenas para padronizar mensagens antigas.
+
+#### Versões e mudanças incompatíveis
+
+Use [SemVer](https://semver.org/spec/v2.0.0.html) para versões publicadas: `MAJOR.MINOR.PATCH`. Em uma API estável, correções compatíveis (`fix`) correspondem a PATCH, funcionalidades compatíveis (`feat`) a MINOR e mudanças incompatíveis a MAJOR. Outros tipos não determinam aumento automático por si só. Na fase `0.y.z`, a API ainda é instável; continue identificando incompatibilidades explicitamente. Não alterar versões ou publicar apenas por atualizar estas políticas.
+
+Marque uma incompatibilidade com `!` antes dos dois-pontos ou com o rodapé literal `BREAKING CHANGE:`, descrevendo o impacto e a migração em português. Se usar corpo ou rodapés, separe-os do título por uma linha em branco. Exemplo ilustrativo de contrato, sem implementar essa alteração:
+
+```text
+refactor(repo)!: altera um contrato público
+
+BREAKING CHANGE: o contrato anterior deixa de ser aceito; os consumidores devem migrar para o novo formato documentado.
+```
+
+#### Recomendações e automação
+
+Siga as recomendações oficiais de Dart/Flutter, React, TypeScript e das ferramentas já adotadas, utilizando seus analisadores e formatadores. Não introduza regras de lint ou ferramentas adicionais sem benefício comprovado.
+
+A validação automática foi considerada: uma integração leve com GitHub Actions poderá conferir títulos de PR também quando editados e mensagens de novos commits. Deve respeitar o marco de adoção da H-GIT-02, sem rejeitar o histórico legado ou exigir sua reescrita. A revisão humana continua necessária para avaliar clareza, português e coerência da mudança.
+
+Esta entrega registra a política e mantém a conferência manual; não instala commitlint, hooks locais ou novas dependências, nem adiciona workflows. A automação permanece uma melhoria a avaliar conforme o benefício real, preferindo o ambiente já disponível no GitHub Actions.
+
+### Workflows de qualidade
 
 Os workflows mobile e web são independentes, acionados por Pull Requests, pushes na `main` e execução manual. Filtros de caminhos limitam a execução à aplicação afetada. Flutter é fixado em 3.47.7, incluindo seu Dart; Node é lido de `.node-version`. Cada workflow resolve dependências pelo lockfile e executa os controles de qualidade acima. A web também gera o build de produção.
 

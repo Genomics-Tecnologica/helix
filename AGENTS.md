@@ -14,7 +14,7 @@
 - Execute as verificações adequadas à alteração. Informe o que foi executado, o resultado e o que ainda exige validação manual. Nunca declare um teste como aprovado sem executá-lo.
 - Testes são obrigatórios para comportamento criado ou alterado. Execute os comandos de qualidade descritos em [docs/desenvolvimento.md](docs/desenvolvimento.md) para as aplicações afetadas.
 - Preserve alterações existentes e não registre segredos no Git.
-- Siga a política H-GIT-01 abaixo para branches, sincronização e integração, preservando trabalho local. Publicação de aplicações ou pacotes continua dependendo de autorização específica.
+- Siga as políticas H-GIT-01 e H-GIT-02 abaixo em todas as implementações futuras, preservando trabalho local. Publicação de aplicações ou pacotes continua dependendo de autorização específica.
 - Mantenha regras críticas no futuro backend; Flutter e React consomem os mesmos contratos, sem duplicar sua implementação. O Genomics é independente e seu Button V1 experimental não é obrigatório.
 - Publicações, alterações de produção e ações destrutivas exigem autorização específica, caso ainda não tenham sido autorizadas.
 - Registre em docs/decisoes.md as decisões aprovadas que afetem trabalhos futuros.
@@ -28,3 +28,12 @@
 - Após integração autorizada, sincronize os ambientes locais e na nuvem disponíveis com `origin/main`. Confirme a integração e a ausência de alterações pendentes antes de excluir branches concluídas do remoto e dos ambientes ou remover worktrees obsoletos com segurança.
 - Não deixe entregas concluídas sem integração: mantenha explícito o PR e qualquer aprovação pendente. Nunca faça force push, descarte alterações ou reescreva histórico sem autorização explícita.
 - Na H01.1, preserve o commit `5edb876` e a `main` local. A conciliação dos históricos independentes foi autorizada somente na branch `chore/helix-monorepo-foundation`, mantendo o README completo da H01; merge na `main` continua pendente de aprovação.
+
+## H-GIT-02 — Conventional Commits e versões
+
+- Complementa a H-GIT-01; o GitHub continua sendo a fonte única de verdade. Todos os novos commits e títulos de PR devem seguir [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), com escopo obrigatório no Helix: `<tipo>(<escopo>): <descrição>`.
+- Use tipos convencionais em minúsculas, como `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build` e `chore`. Escreva descrições e corpos em português brasileiro, de forma clara e objetiva; preserve identificadores técnicos da convenção.
+- Mantenha commits pequenos e coerentes, com uma mudança lógica. Reutilize escopos consistentes: `mobile`, `web`, `repo`, `git` ou `ci`; adote escopos de módulos somente quando existirem. Consulte exemplos em `docs/desenvolvimento.md`.
+- Prefira squash merge após as aprovações da H-GIT-01 e confira a mensagem do commit final. Exceção da H01: use merge commit, sem squash/rebase, para preservar `5edb876` como ancestral da `main`; a mensagem desse novo commit também deve seguir a convenção.
+- Use SemVer nas versões publicadas. Marque mudanças incompatíveis com `<tipo>(<escopo>)!: <descrição>` ou rodapé `BREAKING CHANGE: <descrição>`, explicando o impacto e a migração. Preserve commits históricos; não reescreva mensagens antigas apenas para adequá-las.
+- Siga as recomendações oficiais de Dart/Flutter, React, TypeScript e das ferramentas adotadas. Não acrescente regras de lint ou ferramentas sem benefício comprovado. Ao avaliar automação de mensagens/títulos, prefira GitHub Actions leve, sem bloquear commits históricos; automação ainda não foi implementada.

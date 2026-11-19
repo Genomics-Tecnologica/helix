@@ -28,6 +28,13 @@
 - A H01.1 preserva o commit `5edb876` e a `main` local em `58a2c6c`. Os históricos local e remoto foram iniciados independentemente; após diagnóstico, foi autorizada sua conciliação com um commit de merge apenas na branch H01, mantendo o README completo da H01 e ambos os históricos. Sem force push ou reescrita.
 - Após a integração autorizada, sincronizar todos os ambientes disponíveis e excluir branches concluídas/remover worktrees obsoletos apenas após confirmar integração e ausência de trabalho pendente. Ambientes inacessíveis e entregas incompletas devem permanecer explicitamente registrados.
 
+### H-GIT-02 — Conventional Commits e versões
+
+- Complementa a H-GIT-01 e orienta todas as implementações futuras, mantendo o GitHub como fonte única de verdade. Novos commits e títulos de PR seguem Conventional Commits 1.0.0, com escopo obrigatório no Helix e descrições em português brasileiro. Escopos, tipos e exemplos estão em `docs/desenvolvimento.md`.
+- Commits pequenos e coerentes, versões publicadas em SemVer e identificação explícita de mudanças incompatíveis com `!` ou `BREAKING CHANGE:`. Mensagens históricas não serão reescritas para adequação.
+- Preferir squash merge com mensagem final convencional após aprovação/autorização. Preservar a exceção da H01: integração por merge commit para manter `5edb876` como ancestral da `main`.
+- Manter recomendações e ferramentas oficiais já adotadas, sem regras de lint ou dependências adicionais sem benefício comprovado. A validação automática de mensagens/títulos foi considerada, mas não implementada; preferir integração leve ao GitHub Actions quando justificada.
+
 ## Pendências
 
 - Backend, banco de dados e autenticação. Supabase é uma possibilidade, ainda não aprovada.
