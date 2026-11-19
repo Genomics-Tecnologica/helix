@@ -51,7 +51,7 @@ function fixture(businesses = [a], authenticated = true) {
       callback('SIGNED_OUT', null)
       return { error: null }
     }),
-    resetPasswordForEmail: vi.fn(async () => ({ error: null })),
+    resetPasswordForEmail: vi.fn(async () => ({ error: null as Error | null })),
     updateUser: vi.fn(async () => ({ error: null })),
   }
   const from = vi.fn(() => ({ select: vi.fn(() => query) }))
@@ -259,4 +259,31 @@ test('renovação seguida de sessão inválida retira acesso', async () => {
   act(() => f.event('TOKEN_REFRESHED'))
   expect(screen.queryByText(a.name)).toBeNull()
   await screen.findByText(/Sua sessão não pôde ser validada/)
+})
+
+test('erro retornado pelo SDK na solicitação não anuncia sucesso nem expõe conta', async () => {
+  const f = fixture([], false)
+  f.auth.resetPasswordForEmail.mockResolvedValue({
+    error: new Error('User not found: test@example.invalid'),
+  })
+  render(<AdminAccess client={f.client} />)
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Esqueci minha senha' }),
+  )
+  fireEvent.change(screen.getByLabelText('E-mail'), {
+    target: { value: 'test@example.invalid' },
+  })
+  fireEvent.click(screen.getByRole('button', { name: 'Enviar instruções' }))
+  await screen.findByText(
+    'Não foi possível enviar as instruções agora. Tente novamente em instantes.',
+  )
+  expect(screen.queryByText(/Se houver uma conta elegível/)).toBeNull()
+  expect(screen.queryByText(/User not found/)).toBeNull()
+  expect(
+    (
+      screen.getByRole('button', {
+        name: 'Enviar instruções',
+      }) as HTMLButtonElement
+    ).disabled,
+  ).toBe(false)
 })

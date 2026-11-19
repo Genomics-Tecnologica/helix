@@ -137,9 +137,13 @@ export function AdminAccess({ client }: { client: SupabaseClient | null }) {
     try {
       if (mode === 'request') {
         // Redirecionamento fixo local, também autorizado no Supabase CLI.
-        await client!.auth.resetPasswordForEmail(String(values.get('email')), {
-          redirectTo: 'http://127.0.0.1:5173/?recovery=1',
-        })
+        const { error } = await client!.auth.resetPasswordForEmail(
+          String(values.get('email')),
+          {
+            redirectTo: 'http://127.0.0.1:5173/?recovery=1',
+          },
+        )
+        if (error) throw error
         setMessage(
           'Se houver uma conta elegível, você receberá instruções para redefinir a senha.',
         )
@@ -164,7 +168,9 @@ export function AdminAccess({ client }: { client: SupabaseClient | null }) {
       setMessage(
         mode === 'login'
           ? 'Não foi possível entrar. Confira e-mail e senha e tente novamente.'
-          : 'Não foi possível redefinir a senha. Solicite um novo link e tente novamente.',
+          : mode === 'request'
+            ? 'Não foi possível enviar as instruções agora. Tente novamente em instantes.'
+            : 'Não foi possível redefinir a senha. Solicite um novo link e tente novamente.',
       )
     } finally {
       setBusy(false)
@@ -187,7 +193,11 @@ export function AdminAccess({ client }: { client: SupabaseClient | null }) {
       </section>
     )
   if (access.status === 'loading')
-    return <section role="status">Validando acesso…</section>
+    return (
+      <section className="access-card" role="status" aria-busy="true">
+        Validando acesso…
+      </section>
+    )
   if (access.status === 'error')
     return (
       <section>
@@ -218,7 +228,7 @@ export function AdminAccess({ client }: { client: SupabaseClient | null }) {
   const resetting = mode === 'reset' && access.status === 'ready'
   if (access.status === 'login' || mode === 'request' || resetting)
     return (
-      <section className="access-card">
+      <section className="access-card auth-card">
         <p className="eyebrow">Acesso administrativo</p>
         <h1>
           {mode === 'request'
@@ -236,7 +246,7 @@ export function AdminAccess({ client }: { client: SupabaseClient | null }) {
         {mode === 'reset' && !resetting ? (
           <p>Link inválido ou expirado. Solicite uma nova recuperação.</p>
         ) : null}
-        <form onSubmit={(event) => void submit(event)}>
+        <form aria-busy={busy} onSubmit={(event) => void submit(event)}>
           {!resetting && (
             <label>
               E-mail
@@ -285,7 +295,10 @@ export function AdminAccess({ client }: { client: SupabaseClient | null }) {
       </section>
     )
   return (
-    <section className="access-card" key={selected?.id ?? 'selection'}>
+    <section
+      className="access-card context-card"
+      key={selected?.id ?? 'selection'}
+    >
       <p className="eyebrow">Área administrativa</p>
       <h1 ref={heading} tabIndex={-1}>
         {selected
@@ -301,24 +314,34 @@ export function AdminAccess({ client }: { client: SupabaseClient | null }) {
         </p>
       )}
       {selected ? (
-        <p>A gestão operacional será disponibilizada na H04.3.</p>
+        <p className="secondary-text">
+          A gestão operacional será disponibilizada na H04.3.
+        </p>
       ) : (
-        <ul className="business-list">
-          {access.businesses.map((business) => (
-            <li key={business.id}>
-              <button
-                onClick={() => {
-                  selectedId.current = business.id
-                  setSelected(business)
-                }}
-              >
-                {business.name}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div>
+          {access.businesses.length > 0 && (
+            <p className="secondary-text">
+              Selecione a empresa que deseja administrar.
+            </p>
+          )}
+          <ul className="business-list">
+            {access.businesses.map((business) => (
+              <li key={business.id}>
+                <button
+                  onClick={() => {
+                    selectedId.current = business.id
+                    setSelected(business)
+                  }}
+                >
+                  <span>{business.name}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
-      <div className="actions">
+      <div className="actions context-actions">
         {selected && access.businesses.length > 1 && (
           <button
             className="neutral-action"

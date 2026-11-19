@@ -88,3 +88,17 @@ Capturas principais, com nomes fictícios:
 - [Painel mobile Dark](evidencias/h04.2/painel-mobile-dark.png)
 
 As capturas demonstram a interface, não substituem testes de autorização, acessibilidade completa ou revisão de produção. CI e SHA final devem ser conferidos no PR.
+
+## Ajustes finais do PR #7 — 19/11/2026
+
+O retorno `error` de resetPasswordForEmail agora interrompe o caminho de sucesso. A UI informa falha temporária sem reproduzir a mensagem do SDK ou revelar existência de conta. O teste de sucesso foi preservado e o teste novo exige mensagem genérica de erro, ausência de sucesso e possibilidade de tentar novamente. Total atualizado: **23 testes Vitest aprovados**, além de formatação, ESLint, TypeScript e build.
+
+O cartão de login ficou mais compacto, com campos e ações alinhados. A seleção de empresas usa opções neutras, com hover por fundo/borda, foco visível e estado ativo; Entrar permanece a ação principal de marca. O painel mantém apenas título, explicação e ações, com espaçamentos e hierarquia ajustados para mobile. As cores configuradas, arquitetura, dependências, sessões, RLS e funcionalidades permanecem preservadas.
+
+Capturas atuais substituem a aparência anterior. As três experiências foram revisadas em Chromium, 1100px/360px, Light/Dark, teclado Tab/Enter, foco, texto 200% e zoom CSS200% (sem alegar cobertura de todos os controles nativos de zoom). O fluxo real local de recuperação foi reexecutado com sucesso: solicitação → Mailpit → link Auth → nova senha → logout → login. O caso de erro retornado pelo SDK é coberto por mock, sem confundi-lo com essa integração real. Permanece o workaround local do health check/proxy descrito acima.
+
+| Experiência | Desktop Light | Desktop Dark | Mobile Light | Mobile Dark |
+| --- | --- | --- | --- | --- |
+| Login | [captura](evidencias/h04.2/login-desktop-light.png) | [captura](evidencias/h04.2/login-desktop-dark.png) | [captura](evidencias/h04.2/login-mobile-light.png) | [captura](evidencias/h04.2/login-mobile-dark.png) |
+| Seleção | [captura](evidencias/h04.2/selecao-desktop-light.png) | [captura](evidencias/h04.2/selecao-desktop-dark.png) | [captura](evidencias/h04.2/selecao-mobile-light.png) | [captura](evidencias/h04.2/selecao-mobile-dark.png) |
+| Painel | [captura](evidencias/h04.2/painel-desktop-light.png) | [captura](evidencias/h04.2/painel-desktop-dark.png) | [captura](evidencias/h04.2/painel-mobile-light.png) | [captura](evidencias/h04.2/painel-mobile-dark.png) |
