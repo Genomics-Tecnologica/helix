@@ -223,3 +223,7 @@ Limitações e validações pendentes:
 - Publicação: identificadores, ícones, assinatura e distribuição continuam provisórios. Não houve deploy, publicação, push ou merge.
 
 Próximo passo recomendado: definir as regras mínimas do agendamento e aprovar backend, banco e autenticação antes da primeira entrega funcional. A H01 não resolve essas decisões nem implementa funcionalidades.
+
+## H03.1 — Configuração visual
+
+Consulte [temas.md](temas.md) para contrato de marca, configuração local, aplicação Light/Dark, contraste e limitações. A configuração por marca desta entrega é exclusivamente local e substitui a ausência de configuração descrita historicamente na H01.

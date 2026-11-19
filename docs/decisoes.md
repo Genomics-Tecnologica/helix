@@ -74,3 +74,10 @@
 - Estratégia de distribuição e identificadores definitivos dos aplicativos por marca, assinatura e publicação Android/iOS. Os identificadores `com.example` gerados são provisórios.
 
 A visão e o contexto do produto estão em [produto.md](produto.md). As escolhas confirmadas não indicam que as aplicações ou ferramentas já foram implementadas.
+
+### H03.1 — Fundação visual
+
+- Identidade local tipada do Helix: identificador técnico, nome de exibição, principal e secundária opcional. Sem banco, administração ou distribuição white-label.
+- Material 3 com `fromSeed` e sobrescritas pontuais no Flutter; propriedades semânticas CSS e preferência nativa de aparência no React. Sistema por padrão, seleção técnica em memória na raiz.
+- Superfícies neutras e valores provisórios; ações preservam a cor configurada somente com contraste adequado. Secundária ausente reutiliza a principal. Alternativa neutra segura para ações inadequadas, conforme [temas.md](temas.md).
+- Preservam-se clareza imediata, menor esforço, complexidade progressiva, resposta previsível, consistência e confiança/controle. Sem experiências de consumidor, profissional ou proprietário; Genomics independente.
