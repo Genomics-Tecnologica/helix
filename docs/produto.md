@@ -6,7 +6,7 @@ Helix é o codinome do produto da Genomics. A proposta é uma solução de agend
 
 A visão inclui app Android/iOS, experiências para clientes e funcionários, painel web de gestão e loja virtual. Cada cliente terá sua identidade visual e versões próprias do app.
 
-IA faz parte da visão, mas os primeiros casos de uso estão pendentes.
+IA é uma capacidade transversal aprovada da visão do Helix. Os primeiros casos de uso e sua ordem de implementação continuam pendentes.
 
 ## Contexto de desenvolvimento
 
@@ -76,3 +76,18 @@ A direção estética inicial é minimalista: tipografia clara, superfícies com
 Estas diretrizes não aprovam a arquitetura de navegação final, fluxos detalhados, obrigatoriedade de dados de cadastro, MVP, monetização, componentes específicos ou desenvolvimento da Home. O cadastro do aplicativo poderá usar e-mail e senha, Google e Apple; exigências adicionais de perfil permanecem pendentes e devem priorizar baixa fricção sem comprometer segurança.
 
 **Próxima etapa de produto:** mapa macro de capacidades para os três contextos, distinguindo visão futura, capacidades essenciais e escopo do MVP antes de especificar jornadas e iniciar funcionalidades.
+
+## IA transversal — diretriz estratégica aprovada em 19/11/2026
+
+A inteligência artificial deve apoiar progressivamente a operação, a gestão, o relacionamento comercial e a evolução interna da plataforma. Não está prevista como um chatbot obrigatório ou uma área isolada de interface. Seu uso deve reduzir esforço, melhorar decisões e permitir escalar o Helix com **custo marginal controlado**, sem prometer custo zero.
+
+**Critérios para adoção:**
+
+- Usar primeiro regras determinísticas, consultas e métodos estatísticos quando atenderem à necessidade. Modelos de IA só entram quando houver problema concreto, benefício demonstrável e custo justificável.
+- Priorizar implementação incremental, processamento sob demanda ou local quando fizer sentido, limites de consumo e possibilidade de observar custos e resultados.
+- Preservar privacidade e isolamento multiempresa. Não empregar dados de uma marca para outra sem base legal e autorização adequadas.
+- Manter autorização, prevenção de conflitos de agendamento e demais regras críticas como processos determinísticos no backend. Saídas probabilísticas não podem substituir essas garantias.
+- Estruturar dados operacionais confiáveis à medida que os módulos forem implementados, registrando estados e origens de forma proporcional à necessidade, sem coleta excessiva.
+- Usar IA também para reduzir o custo de operação, atendimento e evolução da própria plataforma, quando houver caso comprovado.
+
+**Fora do escopo atual:** infraestrutura genérica de agentes, RAG, bancos vetoriais, MCP próprio, fornecedores pagos, automações de produção e funcionalidades de IA nas telas. Nenhuma dependência ou serviço novo é autorizado por esta diretriz. Os experimentos serão priorizados no mapa macro de capacidades, com métricas, custos, privacidade e critérios de interrupção especificados caso a caso.
