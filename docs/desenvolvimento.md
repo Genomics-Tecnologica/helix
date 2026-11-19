@@ -93,13 +93,32 @@ O Genomics Design System permanece independente e não é instalado na H01. Aval
 
 ## Git e CI
 
-Crie branches de trabalho a partir da `main` atualizada, preservando alterações locais. Use nomes como `chore/<tarefa>`, `feat/<tarefa>`, `fix/<tarefa>` e `docs/<tarefa>`, com commits pequenos e descritivos. Não criar repositórios Git dentro das aplicações.
+Use nomes como `chore/<tarefa>`, `feat/<tarefa>`, `fix/<tarefa>` e `docs/<tarefa>`, com commits pequenos e descritivos. Não criar repositórios Git dentro das aplicações. A política permanente H-GIT-01 abaixo define o ciclo de trabalho.
 
-A H01 permite commits locais revisados em `chore/helix-monorepo-foundation`. Não autoriza push, Pull Request, merge ou publicação. Nenhum remoto foi configurado; a URL deve ser fornecida pelo responsável.
+Na H01 original, a autorização se limitava a commits locais revisados em `chore/helix-monorepo-foundation`, sem remoto configurado. A H01.1 autoriza configurar `origin` para `https://github.com/Genomics-Tecnologica/helix.git`, publicar essa branch, abrir PR e verificar a CI, preservando `5edb876` e a `main` local. Não autoriza merge na `main` nem publicação de aplicações ou pacotes.
+
+### H-GIT-01 — Política permanente de Git e ambientes
+
+O GitHub [Genomics-Tecnologica/helix](https://github.com/Genomics-Tecnologica/helix) é a fonte única de verdade do projeto, tanto para o checkout local quanto para os ambientes na nuvem.
+
+1. Antes de qualquer implementação, inspecione alterações locais, branches e worktrees; execute `git fetch origin`, consulte o estado remoto e sincronize a base com `origin/main`. Use avanço simples (`git pull --ff-only origin main`) quando a `main` local for compatível; divergências exigem diagnóstico, sem combinar ou reescrever históricos silenciosamente.
+2. Crie uma branch curta por entrega, sempre baseada na versão oficial integrada em `origin/main`.
+3. Não inicie entregas dependentes a partir de branches antigas nem de worktrees desatualizados. Trabalho ainda não integrado não é base oficial.
+4. Ao concluir, execute as verificações pertinentes, revise o diff e os arquivos staged, faça push da branch e abra Pull Request para `main`. Push e abertura de PR fazem parte desta política e não exigem nova autorização rotineira.
+5. Faça merge somente após aprovação dos testes, da CI e da entrega. Integração depende de autorização; não realizar merge automático.
+6. Após integração autorizada, sincronize todos os ambientes locais e na nuvem disponíveis com a `main` remota. Registre ambientes indisponíveis ou sem acesso, sem presumir sincronização.
+7. Confirme que a entrega está integrada e que não há alterações pendentes antes de excluir branches concluídas do remoto e dos ambientes de trabalho. Nunca exclua a branch padrão nem trabalho não integrado.
+8. Inspecione `git worktree list` e o estado de cada worktree antes de remover os obsoletos com `git worktree remove`; não use remoção forçada nem apague pastas para contornar trabalho pendente.
+9. Não execute force push, descarte alterações ou reescreva histórico sem autorização explícita. Não substitua remotos sem verificar sua identidade.
+10. Não deixe entregas concluídas sem integração: mantenha o PR e a aprovação pendente identificados até a integração autorizada.
+11. Registre claramente entregas bloqueadas ou incompletas, com causa, estado preservado e ação necessária para continuar.
+12. Não faça merge de trabalho incompleto apenas para encerrar uma branch.
+
+A H01.1 é a conciliação inicial explicitamente autorizada: a `main` remota começou em `631ea8d` (README inicial), enquanto a local começou em `58a2c6c` e recebeu `5edb876`. O fetch confirmou ausência de ancestral comum. A autorização permite um commit de merge de `origin/main` somente na branch H01, mantendo o README completo da entrega e preservando ambos os históricos. Isso não autoriza merge na `main`. Não iniciar outras entregas dependentes antes da integração oficial.
 
 Os workflows mobile e web são independentes, acionados por Pull Requests, pushes na `main` e execução manual. Filtros de caminhos limitam a execução à aplicação afetada. Flutter é fixado em 3.47.7, incluindo seu Dart; Node é lido de `.node-version`. Cada workflow resolve dependências pelo lockfile e executa os controles de qualidade acima. A web também gera o build de produção.
 
-Não há deploy, publicação, CI de backend ou build de loja. A configuração não equivale a uma execução aprovada no GitHub: isso depende de remoto e execução futura.
+Não há deploy, publicação, CI de backend ou build de loja. A configuração não equivale a uma execução aprovada no GitHub: consulte os runs do PR e confira o SHA verificado antes de integrar.
 
 ## Limites da H01
 

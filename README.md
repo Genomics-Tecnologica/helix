@@ -51,7 +51,7 @@ No Flutter, execute `dart format --output=none --set-exit-if-changed lib test`, 
 
 Adotamos **Native First / Theme First**: recursos nativos primeiro, aparência centralizada em temas e CSS antes de componentes próprios. O Genomics Design System permanece independente; sua integração será avaliada quando adequada, sem dependência obrigatória do Button V1 experimental.
 
-Use branches específicas a partir da `main` (`chore/`, `feat/`, `fix/` ou `docs/`) e commits pequenos e descritivos. A H01 usa `chore/helix-monorepo-foundation`. Não há remoto configurado: sua URL permanece pendente. Push, Pull Request, merge e publicação exigem autorização própria.
+O GitHub [Genomics-Tecnologica/helix](https://github.com/Genomics-Tecnologica/helix) é a fonte única de verdade. Siga a H-GIT-01: consulte o remoto, sincronize a base com `origin/main` e crie branches curtas (`chore/`, `feat/`, `fix/` ou `docs/`) com commits pequenos. Ao concluir, execute verificações, faça push e abra PR para `main`; merge exige aprovação dos testes, da CI e da entrega. Após integração autorizada, sincronize os ambientes disponíveis e limpe branches/worktrees concluídos com segurança. A H01 usa `chore/helix-monorepo-foundation`. Publicação de aplicações ou pacotes exige autorização específica.
 
 ## Documentação
 

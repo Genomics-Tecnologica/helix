@@ -21,6 +21,13 @@
 - Regras críticas serão centralizadas no futuro backend, com isolamento multiempresa e prevenção de conflitos de reserva. A tecnologia desse backend ainda não foi aprovada.
 - Branches específicas para trabalho; sem merge ou publicação automática. A tarefa H01 autoriza commits locais após revisão, mas não push ou Pull Request.
 
+### H01.1 — Integração GitHub e política H-GIT-01
+
+- O repositório oficial é `Genomics-Tecnologica/helix`, em `https://github.com/Genomics-Tecnologica/helix`; `origin` aponta para sua URL Git HTTPS. GitHub é a fonte única de verdade para os ambientes locais e na nuvem.
+- A política H-GIT-01, detalhada em `AGENTS.md` e `docs/desenvolvimento.md`, substitui as restrições históricas da H01 sobre push/PR: entregas verificadas devem ser publicadas em branch e submetidas a PR para `main`. Merge continua condicionado à aprovação dos testes, da CI e da entrega, com autorização de integração.
+- A H01.1 preserva o commit `5edb876` e a `main` local em `58a2c6c`. Os históricos local e remoto foram iniciados independentemente; após diagnóstico, foi autorizada sua conciliação com um commit de merge apenas na branch H01, mantendo o README completo da H01 e ambos os históricos. Sem force push ou reescrita.
+- Após a integração autorizada, sincronizar todos os ambientes disponíveis e excluir branches concluídas/remover worktrees obsoletos apenas após confirmar integração e ausência de trabalho pendente. Ambientes inacessíveis e entregas incompletas devem permanecer explicitamente registrados.
+
 ## Pendências
 
 - Backend, banco de dados e autenticação. Supabase é uma possibilidade, ainda não aprovada.
@@ -29,7 +36,7 @@
 - Hospedagem, pagamentos e notificações.
 - Escopo da primeira versão e regras de negócio.
 - Primeiros casos de uso de IA.
-- URL do remoto Git e habilitação/primeira execução da CI no GitHub.
+- Verificação efetiva da CI no PR da H01, aprovação de sua integração e sincronização posterior dos ambientes disponíveis.
 - Estratégia de distribuição e identificadores definitivos dos aplicativos por marca, assinatura e publicação Android/iOS. Os identificadores `com.example` gerados são provisórios.
 
 A visão e o contexto do produto estão em [produto.md](produto.md). As escolhas confirmadas não indicam que as aplicações ou ferramentas já foram implementadas.
