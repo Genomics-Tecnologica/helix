@@ -38,4 +38,6 @@
 - Use SemVer nas versões publicadas. Marque mudanças incompatíveis com `<tipo>(<escopo>)!: <descrição>` ou rodapé `BREAKING CHANGE: <descrição>`, explicando o impacto e a migração. Preserve commits históricos; não reescreva mensagens antigas apenas para adequá-las.
 - Siga as recomendações oficiais de Dart/Flutter, React, TypeScript e das ferramentas adotadas. Não acrescente regras de lint ou ferramentas sem benefício comprovado. Ao avaliar automação de mensagens/títulos, prefira GitHub Actions leve, sem bloquear commits históricos; automação ainda não foi implementada.
 
+## Backend
+
 - No backend Supabase, mantenha migrações e testes em `supabase/`; revise grants e RLS de todas as tabelas expostas. Execute `npm.cmd run db:reset`, `npm.cmd run db:lint` e `npm.cmd run db:test` em banco local descartável. Não use credenciais administrativas em clientes nem execute comandos remotos sem autorização.

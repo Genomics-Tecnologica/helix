@@ -178,7 +178,7 @@ Os workflows mobile e web são independentes, acionados por Pull Requests, pushe
 
 O workflow `database.yml` usa o Node de `.node-version` e `npm ci` na raiz para a CLI Supabase fixada. Inicia Supabase no Docker do runner, reinicializa o banco pelas migrações, executa lint e testes pgTAP e encerra o ambiente. Não configura deploy nem migrações para projetos remotos. A H02.1 não altera as aplicações.
 
-Não há deploy, publicação, CI de backend ou build de loja. A configuração não equivale a uma execução aprovada no GitHub: consulte os runs do PR e confira o SHA verificado antes de integrar.
+Não há deploy, publicação ou build de loja nesses workflows. A configuração não equivale a uma execução aprovada no GitHub: consulte os runs do PR e confira o SHA verificado antes de integrar.
 
 ## Limites da H01
 

@@ -84,6 +84,23 @@ Cobertura: usuários A, B, AB, sem vínculo, sem identidade e anônimo; leituras
 
 Os testes simulam claims recebidos pelo PostgreSQL após validação do JWT. Não validam criptografia JWT, telas de login ou fluxo HTTP completo. Não há integração Flutter/React nesta etapa.
 
-O workflow `database.yml` inicia Docker no runner GitHub e reinicializa um banco **local ao runner** por migrações. Isso permite testar PostgreSQL/Supabase real sem projeto contratado; não equivale a executar o banco neste Windows. Resultados e SHA devem ser conferidos no PR: workflow configurado não significa teste aprovado.
+O workflow `database.yml` inicia Supabase no Docker do runner GitHub e reinicializa um banco **local ao runner** por migrações. Isso permite testar PostgreSQL/Supabase real sem projeto contratado; não equivale a executar o banco neste Windows. Resultados e SHA devem ser conferidos no PR: workflow configurado não significa teste aprovado.
+
+### Execução comprovada
+
+O [run 44447035582](https://github.com/Genomics-Tecnologica/helix/actions/runs/44447035582), referente ao commit `d6266f0`, concluiu todos os passos com sucesso:
+
+| Etapa | Evidência |
+| --- | --- |
+| Instalação | `npm ci` concluído |
+| Supabase local ao runner | Containers iniciados com sucesso |
+| Banco limpo | `db:reset` reaplicou `20261119030000_tenant_foundation.sql` |
+| Análise | `db:lint`: `No schema errors found` |
+| Isolamento e integridade | `db:test`: dois arquivos, **86 testes**, `Result: PASS` |
+| Encerramento | `db:stop` concluído |
+
+As 86 asserções incluem verificações de identidade/role, leituras permitidas e proibidas, ataques de escrita/elevação e integridade; o número não é uma alegação de 86 fluxos de produto. O log confirma execução, não apenas existência da suíte. Alterações posteriores devem consultar a CI do próprio SHA no [PR #2](https://github.com/Genomics-Tecnologica/helix/pull/2).
+
+Neste Windows, `npm ci` e CLI 3.2.0 foram validados; `db:start` retornou `DockerLifecycleInspectError` por falta de Docker/Podman. Reset, lint e testes de banco **não foram executados neste host**. A preparação Docker/WSL está documentada, mas instalação e validação local permanecem pendentes de elevação/interação do responsável.
 
 Produção permanece pendente: projetos, segredos, URLs, backups, e-mail, permissões operacionais e publicação precisam de configuração e validação próprias. Não reutilize credenciais locais em produção.
