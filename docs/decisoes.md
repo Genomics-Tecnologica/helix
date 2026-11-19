@@ -62,6 +62,15 @@
 
 **Limites:** decisões acima são diretrizes de produto e experiência; não autorizam implementação da Home, publicação de apps, módulo de comércio/publicidade, fluxos detalhados, novas dependências, configuração remota ou definição implícita do MVP. A priorização do mapa de capacidades e a estratégia de distribuição nas lojas permanecem pendentes. Detalhes e contexto estão em [produto.md](produto.md).
 
+### P02 — IA transversal como fundamento estratégico (19/11/2026)
+
+- IA poderá atuar transversalmente em inteligência operacional, gestão, relacionamento comercial e eficiência interna da plataforma, sem exigir chatbot ou interface específica.
+- Priorizar soluções determinísticas e estatísticas suficientes antes de adotar ML ou modelos generativos; cada uso de IA exigirá necessidade concreta, retorno mensurável e custo controlado.
+- Buscar baixo custo marginal de escala, não custo zero: avaliar execução local ou sob demanda, limites e monitoramento de uso conforme o caso.
+- Respeitar privacidade, minimização de dados e isolamento entre empresas. Regras críticas de autorização, reservas e consistência permanecem determinísticas no backend.
+- Preparar dados confiáveis proporcionalmente às funcionalidades desenvolvidas, sem adicionar coleta, telemetria ou infraestrutura especulativa.
+- **Esta aprovação é estratégica:** não aprova pacotes de IA, agentes, RAG, MCP, banco vetorial, provedores, serviços pagos nem implementação imediata. Primeiros experimentos serão definidos após o mapa de capacidades.
+
 ## Pendências
 
 - Configuração de produção do Supabase, segredos, recuperação/backups e ciclo de vida de acessos; não implementados na H02.1.
@@ -69,7 +78,7 @@
 - Estrutura e ferramentas do design system.
 - Hospedagem, pagamentos e notificações.
 - Escopo da primeira versão e regras de negócio.
-- Primeiros casos de uso de IA.
+- Priorização dos primeiros casos de uso e experimentos de IA transversal.
 - Disponibilizar Docker/WSL neste Windows para repetir a validação do banco no checkout local; sincronização do Codex na nuvem ainda não verificada nesta sessão.
 - Estratégia de distribuição e identificadores definitivos dos aplicativos por marca, assinatura e publicação Android/iOS. Os identificadores `com.example` gerados são provisórios.
 
