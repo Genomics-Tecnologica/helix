@@ -78,6 +78,8 @@ insert into public.memberships (business_id, user_id, role)
   select id, '10000000-0000-0000-0000-000000000002', 'member' from public.businesses;
 delete from auth.users where id = '10000000-0000-0000-0000-000000000002';
 select is((select count(*)::integer from public.memberships), 1, 'Exclusão administrativa da identidade remove seu vínculo');
+-- Limpeza administrativa explícita: unidades não têm cascata.
+delete from public.units;
 delete from public.businesses;
 select is((select count(*)::integer from public.memberships), 0, 'Exclusão administrativa da empresa remove vínculos');
 

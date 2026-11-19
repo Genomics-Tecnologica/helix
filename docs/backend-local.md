@@ -104,3 +104,24 @@ As 86 asserções incluem verificações de identidade/role, leituras permitidas
 Neste Windows, `npm ci` e CLI 3.2.0 foram validados; `db:start` retornou `DockerLifecycleInspectError` por falta de Docker/Podman. Reset, lint e testes de banco **não foram executados neste host**. A preparação Docker/WSL está documentada, mas instalação e validação local permanecem pendentes de elevação/interação do responsável.
 
 Produção permanece pendente: projetos, segredos, URLs, backups, e-mail, permissões operacionais e publicação precisam de configuração e validação próprias. Não reutilize credenciais locais em produção.
+
+## H04.1 — Dados operacionais
+
+| Tabela | Contrato |
+| --- | --- |
+| `units` | UUID, empresa, nome, ativa, inicial (`is_default`), criação |
+| `services` | UUID, empresa, nome, descrição opcional, ativo, criação |
+| `professionals` | UUID, empresa, nome de exibição, ativo, criação; sem conta Auth obrigatória |
+| `unit_services` | PK empresa/unidade/serviço; preço inteiro em centavos BRL, duração inteira positiva em minutos, ativo |
+| `professional_units` | PK empresa/profissional/unidade; ativo |
+| `professional_unit_services` | PK empresa/profissional/unidade/serviço; ativo |
+
+Catálogo pertence à empresa; preço e duração pertencem à oferta de cada unidade. Um profissional pode atuar em várias unidades da mesma empresa. FKs compostas incluem empresa em todas as referências; a execução exige tanto vínculo profissional/unidade quanto oferta unidade/serviço, mesmo sob administração que ignore RLS. Não há limite de unidades.
+
+`helix_admin.create_business(text, uuid)` mantém assinatura, retorno UUID, SECURITY INVOKER e privilégios restritos. Agora inclui `Unidade principal` na mesma transação que empresa e owner. O backfill cria a inicial onde não existe `is_default`, preserva unidades existentes e usa índice único parcial e ON CONFLICT para não duplicar. Não há garantia de inicial em INSERT administrativo direto em businesses após a migração: o caminho suportado é a função. A menor correção é usar a função nesses scripts; não foi criado trigger de bootstrap para caminhos não utilizados. O índice garante no máximo uma inicial, não obriga manter uma inicial ativa nem impede sua alteração administrativa. Na API, UPDATE de units se limita a name/is_active, preservando is_default.
+
+Leitura operacional: qualquer membership persistida permite SELECT da empresa, inclusive dados inativos e associações. Escrita: INSERT/UPDATE somente com membership owner, em políticas distintas de leitura; member não escreve. DELETE/TRUNCATE não são concedidos e não há política de exclusão. Anon e service_role não recebem grants operacionais. Empresas, memberships e helix_admin mantêm as restrições da H02.1; ser owner não permite gerenciar memberships.
+
+Todas as relações usam NO ACTION, sem exclusão em cascata operacional. Desative via `is_active`; vínculos também podem ser desativados. Dados inativos continuam consultáveis; propagação de desativação e elegibilidade serão aplicadas na futura consulta de disponibilidade, não nesta entrega. Não há motor de horários/reservas.
+
+Um trigger mínimo SECURITY INVOKER em cada tabela impede alteração de business_id, inclusive por administração, comparando OLD e NEW. CHECK/FK não conseguem expressar imutabilidade temporal. Validações de relacionamento continuam em constraints; não há SECURITY DEFINER. IDs de referências ainda podem ser corrigidos dentro da mesma empresa, respeitando FKs; histórico de reservas ainda não existe.
