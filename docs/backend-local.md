@@ -125,3 +125,9 @@ Leitura operacional: qualquer membership persistida permite SELECT da empresa, i
 Todas as relações usam NO ACTION, sem exclusão em cascata operacional. Desative via `is_active`; vínculos também podem ser desativados. Dados inativos continuam consultáveis; propagação de desativação e elegibilidade serão aplicadas na futura consulta de disponibilidade, não nesta entrega. Não há motor de horários/reservas.
 
 Um trigger mínimo SECURITY INVOKER em cada tabela impede alteração de business_id, inclusive por administração, comparando OLD e NEW. CHECK/FK não conseguem expressar imutabilidade temporal. Validações de relacionamento continuam em constraints; não há SECURITY DEFINER. IDs de referências ainda podem ser corrigidos dentro da mesma empresa, respeitando FKs; histórico de reservas ainda não existe.
+
+### Evidências da H04.1 — 19/11/2026
+
+Neste ambiente Linux, Docker e PostgreSQL 17.12 estão disponíveis. A stack completa falhou no health check do Auth. Para validar SQL localmente, foi usado `supabase start -x gotrue,postgrest,kong`, sem modificar config ou introduzir infraestrutura. Isso não valida HTTP/JWT nem o serviço Auth.
+
+Com o PostgreSQL descartável saudável: `npm run db:reset` reaplicou integralmente as duas migrações; `npm run db:lint` verificou public/helix_admin sem erros; `npm run db:test` aprovou **376 asserções em três arquivos** (86 anteriores e 290 novas). As únicas mudanças na suíte original são a limpeza administrativa explícita das unidades antes de excluir a empresa; nenhuma asserção foi removida. As fixtures e os ataques são revertidos por transação. A primeira CI identificou sintaxe inválida em uma CTE do teste novo, corrigida antes desse resultado local. O resultado da CI do SHA final deve ser consultado no PR.
