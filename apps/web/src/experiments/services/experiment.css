@@ -1,0 +1,395 @@
+.sx {
+  min-height: 100dvh;
+}
+.sx * {
+  min-width: 0;
+}
+.sx button,
+.sx input,
+.sx select,
+.sx textarea {
+  font: inherit;
+  border-radius: 0.375rem;
+}
+.sx button {
+  min-height: 2.75rem;
+}
+.sx .sx-neutral,
+.sx .sx-text {
+  background: var(--surface);
+  color: var(--text);
+}
+.sx .sx-text {
+  border-color: transparent;
+}
+.sx button:not(:disabled):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.sx .sx-neutral:hover {
+  background: var(--background);
+  border-color: var(--text);
+}
+.sx [aria-current] {
+  border-color: var(--text);
+  box-shadow: inset 0 -3px var(--text);
+}
+.sx-lab,
+.sx-picker {
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--surface);
+}
+.sx-lab > span {
+  color: var(--muted);
+  flex: 1;
+}
+.sx-lab label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sx-picker {
+  gap: 0.5rem;
+}
+.sx-picker button {
+  flex: 1;
+}
+.sx-scenarios {
+  font-size: 0.875rem;
+}
+.sx-scenarios p {
+  margin: 0;
+}
+.sx-workspace {
+  max-width: 90rem;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.sx h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.5rem 0;
+}
+.sx h2 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  margin: 0 0 0.5rem;
+}
+.sx p,
+.sx h1,
+.sx h2,
+.sx legend,
+.sx button {
+  overflow-wrap: anywhere;
+}
+.sx-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.sx-kicker {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+.sx-muted {
+  color: var(--muted);
+}
+.sx-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--border);
+  padding: 1rem 0;
+  margin-top: 1.5rem;
+}
+.sx-toolbar label {
+  display: grid;
+  gap: 0.5rem;
+  flex: 0 1 28rem;
+}
+.sx-toolbar select {
+  width: 100%;
+}
+.sx-notice {
+  color: var(--muted);
+  font-size: 0.875rem;
+  min-height: 1.5em;
+  margin-block: 1rem 2rem;
+}
+.sx-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.sx-conditions {
+  align-content: start;
+  display: grid;
+  gap: 0.375rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.sx-conditions strong {
+  font-weight: 600;
+}
+.sx-conditions > span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.sx-status {
+  width: fit-content;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.375rem;
+}
+.sx-table-heading,
+.sx-rows > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.5fr) minmax(
+      12rem,
+      0.5fr
+    );
+  gap: 1rem;
+  padding: 1.25rem;
+}
+.sx-table-heading {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--border);
+}
+.sx-rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--surface);
+}
+.sx-rows > li {
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.sx-rows p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+.sx-editorial {
+  max-width: 68rem;
+  margin: auto;
+}
+.sx-editorial-intro {
+  padding: 2rem 0 3rem;
+  max-width: 36rem;
+}
+.sx-editorial-intro h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.sx-editorial-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(11rem, 0.4fr);
+  gap: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 0;
+}
+.sx-editorial-row h2 {
+  font-size: 1.625rem;
+  font-weight: 500;
+}
+.sx-index {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sx details {
+  margin: 1rem 0 1.5rem;
+}
+.sx summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.sx-context {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.6fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.sx-unit-rail,
+.sx-service-nav {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.sx-unit-rail button,
+.sx-service-nav button {
+  width: 100%;
+  text-align: start;
+}
+.sx-service-nav small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.sx-context-detail {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.sx-context-detail h2 {
+  font-size: 1.5rem;
+}
+.sx-context-detail .sx-actions {
+  margin-top: 1.5rem;
+}
+.sx-editor {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 0.75rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 0 0 2rem;
+}
+.sx dialog.sx-editor {
+  margin: auto;
+  max-width: min(38rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+.sx dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+.sx-editor h2 {
+  font-size: 1.5rem;
+}
+.sx-editor form,
+.sx-editor label {
+  display: grid;
+  gap: 0.5rem;
+}
+.sx-editor form {
+  gap: 1.25rem;
+}
+.sx-editor label.sx-check {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+}
+.sx-editor input:not([type='checkbox']),
+.sx-editor textarea {
+  width: 100%;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.75rem;
+}
+.sx-editor textarea {
+  resize: vertical;
+}
+.sx-editor fieldset {
+  border: 1px solid var(--border);
+  padding: 1rem;
+}
+.sx-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.sx-more {
+  display: block;
+  margin: 2rem auto;
+}
+@media (max-width: 65rem) {
+  .sx-context {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sx-unit-rail {
+    display: none;
+  }
+  .sx-table-heading,
+  .sx-rows > li {
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.5fr);
+  }
+  .sx-rows .sx-actions {
+    grid-column: 1 / -1;
+  }
+  .sx-table-heading span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 42rem) {
+  .sx-picker {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sx-table-heading {
+    display: none;
+  }
+  .sx-rows > li,
+  .sx-context {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sx-editorial-row {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .sx-editorial-row .sx-conditions {
+    align-content: start;
+    grid-column: 2;
+  }
+  .sx-fields {
+    grid-template-columns: 1fr;
+  }
+  .sx-toolbar label {
+    flex-basis: 100%;
+  }
+}
+.sx-mobile-service {
+  display: none;
+}
+@media (max-width: 42rem) {
+  .sx-mobile-service {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .sx-mobile-service select {
+    width: 100%;
+  }
+  .sx-service-nav {
+    display: none;
+  }
+}
+
+.sx-compact details {
+  margin: 0.5rem 0 0;
+}
+.sx-picker {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.sx-picker-short {
+  display: none;
+}
+@media (max-width: 42rem) {
+  .sx-picker {
+    flex-direction: row;
+  }
+  .sx-picker-long {
+    display: none;
+  }
+  .sx-picker-short {
+    display: inline;
+  }
+}
